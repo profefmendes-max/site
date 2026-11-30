@@ -1,0 +1,29 @@
+# Segredos - nunca enviar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+.claude/settings.local.json
+
+# Dependencias e builds
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.next/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/
+.idea/
