@@ -12,6 +12,12 @@ Funciona abrindo `index.html` direto no navegador (`file://`). Para testar com s
 python -m http.server 8000
 ```
 
+## Publicação (deploy automático)
+
+O site fica em https://efmendes.com.br (e `www`), servido por uma VPS da Hostinger (srv882518, IP 78.142.242.164) com Easypanel — projeto `site`, serviço `sitepessoal`. O Easypanel puxa este repositório (público, branch `main`) pela fonte **Git** e monta a imagem com o `Dockerfile` (nginx servindo o `index.html` na porta 80).
+
+Todo `git push` na `main` dispara um webhook do GitHub para a URL de deploy do Easypanel, e o site atualiza sozinho em poucos segundos. Ou seja: **publicar = commit + push**. Não há outro passo. O DNS do domínio é gerenciado na Hostinger; os domínios do serviço no Easypanel apontam para a porta 80 — se trocar o servidor web do `Dockerfile`, mantenha a porta 80 ou ajuste os domínios no Easypanel.
+
 ## Cuidado: o arquivo tem ~6 MB
 
 Todas as fotos (retratos e galerias dos eventos — ~40 JPEGs) estão embutidas como `data:image/jpeg;base64,...`. **Não leia o `index.html` inteiro**: estoura o contexto. Para ver a estrutura, gere uma cópia com os data URIs substituídos e leia essa cópia:
